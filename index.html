@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carlos Ospina - Encosecha.com</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'green-primary': '#10B981',
+                        'green-secondary': '#059669',
+                        'earth': '#92400E',
+                        'seed': '#F59E0B',
+                        'sky-light': '#E0F2FE',
+                        'nature': '#16A34A'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body { 
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #F0FDF4 0%, #ECFDF5 50%, #E0F2FE 100%);
+        }
+        
+        .gradient-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(240,253,244,0.9) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        
+        .data-flow {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .data-flow::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.15), transparent);
+            animation: dataFlow 4s infinite;
+        }
+        
+        @keyframes dataFlow {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .floating {
+            animation: floating 6s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .pulse-green {
+            animation: pulseGreen 2s infinite;
+        }
+        
+        @keyframes pulseGreen {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+        }
+        
+        .grow-effect:hover {
+            transform: scale(1.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .card-shadow {
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, #10B981 0%, #16A34A 100%);
+            animation: progress 2s ease-out;
+        }
+        
+        @keyframes progress {
+            from { width: 0%; }
+            to { width: var(--progress-width); }
+        }
+        
+        .tech-pattern {
+            background-image: 
+                radial-gradient(circle at 2px 2px, rgba(16, 185, 129, 0.15) 1px, transparent 0);
+            background-size: 30px 30px;
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+        }
+        
+        .nature-gradient {
+            background: linear-gradient(135deg, #10B981 0%, #16A34A 50%, #059669 100%);
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="min-h-screen text-gray-800">
+    <!-- Header with Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-effect border-b border-green-primary/20">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold text-green-primary glow-text">Encosecha.com</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#perfil" class="text-gray-700 hover:text-green-primary transition-colors font-medium">Perfil</a>
+                    <a href="#cultivos" class="text-gray-700 hover:text-green-primary transition-colors font-medium">Cultivos</a>
+                    <a href="#productos" class="text-gray-700 hover:text-green-primary transition-colors font-medium">Productos</a>
+                    <a href="#contacto" class="text-gray-700 hover:text-green-primary transition-colors font-medium">Contacto</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section - Perfil de Carlos -->
+    <section id="perfil" class="pt-24 pb-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Información Personal -->
+                <div class="space-y-8">
+                    <div class="inline-block px-6 py-3 bg-green-primary/10 rounded-full text-green-primary text-sm font-semibold border border-green-primary/20">
+                        🌱 Agricultor & Desarrollador
+                    </div>
+                    <h1 class="text-5xl lg:text-6xl font-bold leading-tight text-gray-900">
+                        Carlos <span class="text-green-primary glow-text">Ospina</span>
+                    </h1>
+                    <p class="text-xl text-gray-600 leading-relaxed">
+                        Sembrando el futuro con <span class="text-green-primary font-semibold">trazabilidad completa</span>. 
+                        Cada cultivo tiene una historia digital que conecta la tierra con la tecnología.
+                    </p>
+                    <div class="space-y-2 text-gray-600">
+                        <div class="flex items-center space-x-3">
+                            <svg class="w-5 h-5 text-green-primary" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                            </svg>
+                            <span>Sonsón, Antioquia, Colombia</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <svg class="w-5 h-5 text-green-primary" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                            </svg>
+                            <span>Nequi: 314-797-8583</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="flex items-center justify-center px-8 py-4 nature-gradient text-white hover:shadow-lg rounded-xl font-semibold transition-all duration-300 pulse-green">
+                            💰 Apoyar con Nequi: 3147978583
+                        </button>
+                        <div class="flex space-x-4">
+                            <button class="p-4 gradient-card hover:shadow-lg rounded-xl transition-all duration-300 grow-effect">
+                                <svg class="w-6 h-6 text-green-primary" fill="currentColor" viewBox="0 0 24 24"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"/></svg>
+                            </button>
+                            <button class="p-4 gradient-card hover:shadow-lg rounded-xl transition-all duration-300 grow-effect">
+                                <svg class="w-6 h-6 text-green-primary" fill="currentColor" viewBox="0 0 24 24"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 01.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.888-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.357-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24c6.624 0 11.99-5.367 11.99-11.987C24.007 5.367 18.641.001.012.001 12.017 0z"/></svg>
+                            </button>
+                            <button class="p-4 gradient-card hover:shadow-lg rounded-xl transition-all duration-300 grow-effect">
+                                <svg class="w-6 h-6 text-green-primary" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Avatar y Stats -->
+                <div class="relative">
+                    <div class="relative z-10 floating">
+                        <div class="w-80 h-80 mx-auto rounded-full nature-gradient p-2">
+                            <div class="w-full h-full rounded-full bg-white flex items-center justify-center text-8xl shadow-inner">
+                                👨‍🌾
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Stats Cards -->
+                    <div class="absolute -bottom-10 -left-10 gradient-card p-6 rounded-xl card-shadow">
+                        <div class="text-3xl font-bold text-green-primary">5</div>
+                        <div class="text-sm text-gray-600 font-medium">Cultivos Activos</div>
+                    </div>
+                    <div class="absolute -top-10 -right-10 gradient-card p-6 rounded-xl card-shadow">
+                        <div class="text-3xl font-bold text-seed">100%</div>
+                        <div class="text-sm text-gray-600 font-medium">Trazabilidad</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cultivos Section -->
+    <section id="cultivos" class="py-16 tech-pattern">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 text-gray-900">Mis <span class="text-green-primary glow-text">Cultivos</span></h2>
+                <p class="text-xl text-gray-600">Seguimiento en tiempo real de cada planta</p>
+            </div>
+            
+            <!-- Cultivos Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Cultivo 1 - Cilantro -->
+                <div class="gradient-card rounded-xl p-6 card-shadow hover:shadow-xl transition-all duration-300 data-flow">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="px-4 py-2 bg-green-primary/10 text-green-primary rounded-full text-sm font-bold border border-green-primary/20">P001</span>
+                        <span class="text-3xl">🌿</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-900">Cilantro</h3>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-gray-600 font-medium">Variedad:</span>
+                            <span class="text-amber-600 font-semibold">Pendiente</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600 font-medium">¿Nativa?:</span>
+                            <span class="text-green-primary font-semibold">Sí ✓</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600 font-medium">Lote:</span>
+                            <span class="text-gray-800 font-semibold">Lote 1</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600 font-medium">Sembrado:</span>
+                            <span class="text-gray-800 font-semibold">04/06/2025</span>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="text-gray-600 font-medium">Progreso</span>
+                            <span class="text-green-primary font-bold">70%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div class="progress-bar h-3 rounded-full" style="--progress-width: 70%; width: 70%"></div>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex justify-between items-center">
+                        <span class="px-4 py-2 bg-green-primary/10 text-green-primary rounded-full text-sm font-semibold border border-green-primary/20">🌱 En curso</span>
+                        <button class="text-green-primary hover:text-green-secondary transition-colors p-2 rounded-lg hover:bg-green-primary/10">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cultivo 2 - Cebollín -->
+                <div class="gradient-card rounded-xl p-6 card-shadow hover:shadow-xl transition-all duration-300 data-flow">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="px-4 py-2 bg-green-primary/10 text-green-primary rounded-full text-sm font-bold border border-green-primary/20">P002</span>
+                        <span class="text-3xl">🧅</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-900">Cebollín</h3>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-gray-600 font-medium">Variedad:</span>
+                            <span class="text-amber-600 font-semibold">Pendiente</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600 font-medium">¿Nativa?:</span>
+                            <span class="text-red-500 font-semibold">No ✗</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600 font-medium">Lote:</span>
+                            <span class="text-gray-800 font-semibold">Lote 2</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600 font-medium">Sembrado:</span>
+                            <span class="text-gray-800 font-semibold">01/06/2025</span>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="text-gray-600 font-medium">Progreso</span>
+                            <span class="text-green-primary font-bold">75%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div class="progress-bar h-3 rounded-full" style="--progress-width: 75%; width: 75%"></div>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex justify-between items-center">
+                        <span class="px-4 py-2 bg-green-primary/10 text-green-primary rounded-full text-sm font-semibold border border-green-primary/20">🌱 En curso</span>
+                        <button class="text-green-primary hover:text-green-secondary transition-colors p-2 rounded-lg hover:bg-green-primary/10">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cultivo 3 - Arveja -->
+                <div class="gradient-card rounded-xl p-6 card-shadow hover:shadow-xl transition-all duration-300 data-flow">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="px-4 py-2 bg-green-primary/10 text-green-primary rounded-full text-sm font-bold border border-green-primary/20">P003</span>
+                        <span class="text-3xl">🌱</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-900">Arveja</h3>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-gray-600 font-medium">Variedad:</span>
+                            <span class="text-amber-600 font-semibold">Pendiente</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600 font-medium">¿Nativa?:</span>
+                            <span class="text-green-primary font-semibold">Sí ✓</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600 font-medium">Lote:</span>
+                            <span class="text-gray-800 font-semibold">Lote 3</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600 font-medium">Sembrado:</span>
+                            <span class="text-gray-800 font-semibold">09/06/2025</span>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="text-gray-600 font-medium">Progreso</span>
+                            <span class="text-green-primary font-bold">60%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div class="progress-bar h-3 rounded-full" style="--progress-width: 60%; width: 60%"></div>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex justify-between items-center">
+                        <span class="px-4 py-2 bg-green-primary/10 text-green-primary rounded-full text-sm font-semibold border border-green-primary/20">🌱 En curso</span>
+                        <button class="text-green-primary hover:text-green-secondary transition-colors p-2 rounded-lg hover:bg-green-primary/10">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cultivo 4 - Cebolla Puerro -->
+                <div class="gradient-card rounded-xl p-6 card-shadow hover:shadow-xl transition-all duration-300 data-flow">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="px-4 py-2 bg-green-primary/10 text-green-primary rounded-full text-sm font-bold border border-green-primary/20">P004</span>
+                        <span class="text-3xl">🧄</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-900">Cebolla Puerro</h3>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-gray-600 font-medium">Variedad:</span>
+                            <span class="text-amber-600 font-semibold">Pendiente</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600 font-medium">¿Nativa?:</span>
+                            <span class="text-red-500 font-semibold">No ✗</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600 font-medium">Lote:</span>
+                            <span class="text-gray-800 font-semibold">Lote 4</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600 font-medium">Sembrado:</span>
+                            <span class="text-gray-800 font-semibold">15/06/2025</span>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="text-gray-600 font-medium">Progreso</span>
+                            <span class="text-green-primary font-bold">50%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div class="progress-bar h-3 rounded-full" style="--progress-width: 50%; width: 50%"></div>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex justify-between items-center">
+                        <span class="px-4 py-2 bg-green-primary/10 text-green-primary rounded-full text-sm font-semibold border border-green-primary/20">🌱 En curso</span>
+                        <button class="text-green-primary hover:text-green-secondary transition-colors p-2 rounded-lg hover:bg-green-primary/10">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cultivo 5 - Cebolla de Huevo -->
+                <div class="gradient-card rounded-xl p-6 card-shadow hover:shadow-xl transition-all duration-300 data-flow">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="px-4 py-2 bg-green-primary/10 text-green-primary rounded-full text-sm font-bold border border-green-primary/20">P005</span>
+                        <span class="text-3xl">🥚</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-900">Cebolla de Huevo</h3>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-gray-600 font-medium">Variedad:</span>
+                            <span class="text-amber-600 font-semibold">Pendiente</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600 font-medium">¿Nativa?:</span>
+                            <span class="text-red-500 font-semibold">No ✗</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600 font-medium">Lote:</span>
+                            <span class="text-gray-800 font-semibold">Lote 5</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600 font-medium">Sembrado:</span>
+                            <span class="text-gray-800 font-semibold">09/06/2025</span>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="text-gray-600 font-medium">Progreso</span>
+                            <span class="text-green-primary font-bold">60%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div class="progress-bar h-3 rounded-full" style="--progress-width: 60%; width: 60%"></div>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex justify-between items-center">
+                        <span class="px-4 py-2 bg-green-primary/10 text-green-primary rounded-full text-sm font-semibold border border-green-primary/20">🌱 En curso</span>
+                        <button class="text-green-primary hover:text-green-secondary transition-colors p-2 rounded-lg hover:bg-green-primary/10">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Productos Section -->
+    <section id="productos" class="py-16 bg-white/30">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 text-gray-900">Nuestros <span class="text-green-primary glow-text">Productos</span></h2>
+                <p class="text-xl text-gray-600">Experiencias sensoriales directas de la cosecha</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Producto 1 -->
+                <div class="gradient-card rounded-xl p-8 card-shadow hover:shadow-xl transition-all duration-300 group">
+                    <div class="text-5xl mb-6 group-hover:scale-110 transition-transform duration-300 text-center">📦</div>
+                    <h3 class="text-xl font-bold mb-4 text-green-primary text-center">Cajas de Temporada</h3>
+                    <p class="text-gray-600 text-sm mb-6 text-center leading-relaxed">Productos frescos directamente de la cosecha, seleccionados según la estación.</p>
+                    <button class="w-full py-3 border-2 border-green-primary text-green-primary hover:bg-green-primary hover:text-white transition-all duration-300 rounded-xl font-semibold">
+                        Ver más
+                    </button>
+                </div>
+
+                <!-- Producto 2 -->
+                <div class="gradient-card rounded-xl p-8 card-shadow hover:shadow-xl transition-all duration-300 group">
+                    <div class="text-5xl mb-6 group-hover:scale-110 transition-transform duration-300 text-center">🌿</div>
+                    <h3 class="text-xl font-bold mb-4 text-green-primary text-center">Remedios de la Abuela</h3>
+                    <p class="text-gray-600 text-sm mb-6 text-center leading-relaxed">Productos aromáticos y medicinales con la historia detrás de cada planta.</p>
+                    <button class="w-full py-3 border-2 border-green-primary text-green-primary hover:bg-green-primary hover:text-white transition-all duration-300 rounded-xl font-semibold">
+                        Ver más
+                    </button>
+                </div>
+
+                <!-- Producto 3 -->
+                <div class="gradient-card rounded-xl p-8 card-shadow hover:shadow-xl transition-all duration-300 group">
+                    <div class="text-5xl mb-6 group-hover:scale-110 transition-transform duration-300 text-center">🎨</div>
+                    <h3 class="text-xl font-bold mb-4 text-green-primary text-center">Cajas de Colores y Olores</h3>
+                    <p class="text-gray-600 text-sm mb-6 text-center leading-relaxed">Experiencias temáticas diseñadas para estimular todos los sentidos.</p>
+                    <button class="w-full py-3 border-2 border-green-primary text-green-primary hover:bg-green-primary hover:text-white transition-all duration-300 rounded-xl font-semibold">
+                        Ver más
+                    </button>
+                </div>
+
+                <!-- Producto 4 -->
+                <div class="gradient-card rounded-xl p-8 card-shadow hover:shadow-xl transition-all duration-300 group">
+                    <div class="text-5xl mb-6 group-hover:scale-110 transition-transform duration-300 text-center">✨</div>
+                    <h3 class="text-xl font-bold mb-4 text-green-primary text-center">Personaliza tu Caja</h3>
+                    <p class="text-gray-600 text-sm mb-6 text-center leading-relaxed">Elige tus productos favoritos para crear una caja completamente a medida.</p>
+                    <button class="w-full py-3 nature-gradient text-white hover:shadow-lg transition-all duration-300 rounded-xl font-semibold">
+                        Personalizar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Visualization Section -->
+    <section class="py-16 tech-pattern">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 text-gray-900">Trazabilidad <span class="text-green-primary glow-text">Digital</span></h2>
+                <p class="text-xl text-gray-600">Datos en tiempo real de nuestros cultivos</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Métricas principales -->
+                <div class="lg:col-span-2 gradient-card rounded-xl p-8 card-shadow">
+                    <h3 class="text-2xl font-bold mb-8 text-green-primary">Dashboard de Cultivos</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                        <div class="text-center">
+                            <div class="text-4xl font-bold text-green-primary mb-3">5</div>
+                            <div class="text-sm text-gray-600 font-medium mb-3">Cultivos Activos</div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-green-primary h-3 rounded-full transition-all duration-1000" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-4xl font-bold text-seed mb-3">3</div>
+                            <div class="text-sm text-gray-600 font-medium mb-3">Semillas Nativas</div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-seed h-3 rounded-full transition-all duration-1000" style="width: 60%"></div>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-4xl font-bold text-blue-500 mb-3">65%</div>
+                            <div class="text-sm text-gray-600 font-medium mb-3">Progreso Promedio</div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-blue-500 h-3 rounded-full transition-all duration-1000" style="width: 65%"></div>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-4xl font-bold text-purple-500 mb-3">5</div>
+                            <div class="text-sm text-gray-600 font-medium mb-3">Lotes Utilizados</div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-purple-500 h-3 rounded-full transition-all duration-1000" style="width: 100%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Timeline -->
+                <div class="gradient-card rounded-xl p-8 card-shadow">
+                    <h3 class="text-2xl font-bold mb-8 text-green-primary">Timeline de Siembra</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-4 h-4 bg-green-primary rounded-full pulse-green"></div>
+                            <div class="text-sm">
+                                <div class="font-bold text-gray-900">Cilantro P001</div>
+                                <div class="text-gray-600">Sembrado 04/06</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="w-4 h-4 bg-green-primary rounded-full"></div>
+                            <div class="text-sm">
+                                <div class="font-bold text-gray-900">Cebollín P002</div>
+                                <div class="text-gray-600">Sembrado 01/06</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="w-4 h-4 bg-seed rounded-full"></div>
+                            <div class="text-sm">
+                                <div class="font-bold text-gray-900">Arveja P003</div>
+                                <div class="text-gray-600">Sembrado 09/06</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="w-4 h-4 bg-blue-500 rounded-full"></div>
+                            <div class="text-sm">
+                                <div class="font-bold text-gray-900">Puerro P004</div>
+                                <div class="text-gray-600">Sembrado 15/06</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="w-4 h-4 bg-purple-500 rounded-full"></div>
+                            <div class="text-sm">
+                                <div class="font-bold text-gray-900">Cebolla P005</div>
+                                <div class="text-gray-600">Sembrado 09/06</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto Section -->
+    <section id="contacto" class="py-16 bg-white/50">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <div class="gradient-card rounded-2xl p-12 card-shadow">
+                <h2 class="text-4xl font-bold mb-4 text-gray-900">Conéctate con la <span class="text-green-primary glow-text">Cosecha</span></h2>
+                <p class="text-xl text-gray-600 mb-8">Recibe información sobre nuevas cosechas, productos y eventos</p>
+                
+                <div class="max-w-md mx-auto mb-8">
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <input 
+                            type="email" 
+                            placeholder="tu@email.com" 
+                            class="flex-1 px-6 py-4 bg-white border-2 border-gray-200 rounded-xl focus:outline-none focus:border-green-primary text-gray-800 placeholder-gray-500 font-medium"
+                        />
+                        <button class="px-8 py-4 nature-gradient text-white hover:shadow-lg rounded-xl font-semibold transition-all duration-300 pulse-green">
+                            Suscribirme
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="pt-8 border-t border-gray-200">
+                    <div class="grid md:grid-cols-3 gap-6 text-center">
+                        <div class="flex flex-col items-center space-y-2">
+                            <svg class="w-6 h-6 text-green-primary" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-gray-700 font-medium">Sonsón, Antioquia</span>
+                        </div>
+                        <div class="flex flex-col items-center space-y-2">
+                            <svg class="w-6 h-6 text-green-primary" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                            </svg>
+                            <span class="text-gray-700 font-medium">carlos@encosecha.com</span>
+                        </div>
+                        <div class="flex flex-col items-center space-y-2">
+                            <svg class="w-6 h-6 text-green-primary" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                            </svg>
+                            <span class="text-gray-700 font-medium">Nequi: 3147978583</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-gray-200 bg-white/70">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="text-center md:text-left mb-6 md:mb-0">
+                    <div class="text-3xl font-bold text-green-primary glow-text mb-3">Encosecha.com</div>
+                    <p class="text-gray-600">Sembrando el futuro, cosechando tecnología</p>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <span class="text-gray-600 font-medium">Síguenos:</span>
+                    <div class="flex space-x-4">
+                        <button class="p-3 gradient-card hover:shadow-lg rounded-xl transition-all duration-300 grow-effect">
+                            <svg class="w-6 h-6 text-green-primary" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"/>
+                            </svg>
+                        </button>
+                        <button class="p-3 gradient-card hover:shadow-lg rounded-xl transition-all duration-300 grow-effect">
+                            <svg class="w-6 h-6 text-green-primary" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 01.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.888-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.357-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24c6.624 0 11.99-5.367 11.99-11.987C24.007 5.367 18.641.001 12.017.001z"/>
+                            </svg>
+                        </button>
+                        <button class="p-3 gradient-card hover:shadow-lg rounded-xl transition-all duration-300 grow-effect">
+                            <svg class="w-6 h-6 text-green-primary" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-gray-200 text-center">
+                <p class="text-gray-600">&copy; 2025 Encosecha.com - Carlos Ospina. Cultivando el futuro con tecnología.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Dynamic progress bars animation
+        function animateProgressBars() {
+            const progressBars = document.querySelectorAll('.progress-bar');
+            progressBars.forEach((bar, index) => {
+                const width = bar.style.width;
+                bar.style.width = '0%';
+                setTimeout(() => {
+                    bar.style.width = width;
+                    bar.style.transition = 'width 1.5s ease-out';
+                }, index * 200);
+            });
+        }
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    
+                    // Animate progress bars when cultivos section is visible
+                    if (entry.target.id === 'cultivos') {
+                        setTimeout(() => animateProgressBars(), 300);
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            observer.observe(section);
+        });
+
+        // Email subscription functionality
+        const emailInput = document.querySelector('input[type="email"]');
+        const subscribeBtn = document.querySelector('section#contacto button');
+
+        emailInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                handleSubscription();
+            }
+        });
+
+        subscribeBtn.addEventListener('click', handleSubscription);
+
+        function handleSubscription() {
+            const email = emailInput.value.trim();
+            if (email && email.includes('@')) {
+                // Success animation
+                subscribeBtn.innerHTML = '✅ ¡Suscrito!';
+                subscribeBtn.classList.remove('nature-gradient');
+                subscribeBtn.classList.add('bg-green-500');
+                emailInput.value = '';
+                
+                setTimeout(() => {
+                    subscribeBtn.innerHTML = 'Suscribirme';
+                    subscribeBtn.classList.add('nature-gradient');
+                    subscribeBtn.classList.remove('bg-green-500');
+                }, 3000);
+            } else {
+                // Error animation
+                emailInput.classList.add('border-red-500', 'shake');
+                emailInput.placeholder = 'Ingresa un email válido';
+                
+                setTimeout(() => {
+                    emailInput.classList.remove('border-red-500', 'shake');
+                    emailInput.placeholder = 'tu@email.com';
+                }, 2000);
+            }
+        }
+
+        // Add shake animation for error states
+        const shakeStyle = document.createElement('style');
+        shakeStyle.textContent = `
+            @keyframes shake {
+                0%, 20%, 40%, 60%, 80% { transform: translateX(-5px); }
+                10%, 30%, 50%, 70%, 90% { transform: translateX(5px); }
+                100% { transform: translateX(0); }
+            }
+            .shake { animation: shake 0.5s ease-in-out; }
+        `;
+        document.head.appendChild(shakeStyle);
+
+        // Initialize hero section animation
+        setTimeout(() => {
+            const heroSection = document.querySelector('#perfil');
+            if (heroSection) {
+                heroSection.style.opacity = '1';
+                heroSection.style.transform = 'translateY(0)';
+            }
+        }, 200);
+
+        // Add hover effects for cards
+        document.querySelectorAll('.data-flow').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+                this.style.transition = 'transform 0.3s ease';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Copy Nequi number functionality
+        document.querySelector('button').addEventListener('click', function(e) {
+            if (this.textContent.includes('3147978583')) {
+                navigator.clipboard.writeText('3147978583').then(() => {
+                    const originalText = this.innerHTML;
+                    this.innerHTML = '📋 ¡Número copiado!';
+                    setTimeout(() => {
+                        this.innerHTML = originalText;
+                    }, 2000);
+                });
+            }
+        });
+
+        // Add parallax effect to floating elements
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = scrolled * 0.5;
+            
+            document.querySelectorAll('.floating').forEach(element => {
+                element.style.transform = `translateY(${parallax * 0.1}px)`;
+            });
+        });
+
+        // Add dynamic stats counter animation
+        function animateCounters() {
+            const counters = document.querySelectorAll('.text-4xl');
+            counters.forEach(counter => {
+                const target = parseInt(counter.textContent);
+                if (!isNaN(target)) {
+                    let current = 0;
+                    const increment = target / 30;
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            counter.textContent = target + (counter.textContent.includes('%') ? '%' : '');
+                            clearInterval(timer);
+                        } else {
+                            counter.textContent = Math.floor(current) + (counter.textContent.includes('%') ? '%' : '');
+                        }
+                    }, 50);
+                }
+            });
+        }
+
+        // Trigger counter animation when dashboard comes into view
+        const dashboardObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    dashboardObserver.unobserve(entry.target);
+                }
+            });
+        });
+
+        const dashboard = document.querySelector('.lg\\:col-span-2');
+        if (dashboard) {
+            dashboardObserver.observe(dashboard);
+        }
+    </script>
+</body>
+</html>
